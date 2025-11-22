@@ -1,0 +1,6 @@
+{
+    "cmake.sourceDirectory": "/home/hartvi/ros2_ws/src/cpp_pubsub",
+    "files.associations": {
+        "functional": "cpp"
+    }
+}

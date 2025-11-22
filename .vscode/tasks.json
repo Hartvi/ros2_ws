@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ROS2: Create Package",
+      "type": "shell",
+      "command": "ros2",
+      "args": [
+        "pkg",
+        "create",
+        "--build-type", "ament_cmake",
+        "--license", "Apache-2.0",
+        "--dependencies", "${input:rosDeps}",
+        "--node-name", "${input:rosNodeName}",
+        "${input:rosPkgName}"
+      ],
+      "options": {
+        // ⚠️ change this to your workspace src folder
+        "cwd": "/home/hartvi/ros2_ws/src"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "rosPkgName",
+      "type": "promptString",
+      "description": "Package name (e.g. polygon_base)",
+      "default": "polygon_base"
+    },
+    {
+      "id": "rosNodeName",
+      "type": "promptString",
+      "description": "Node name (e.g. area_node)",
+      "default": "area_node"
+    },
+    {
+      "id": "rosDeps",
+      "type": "promptString",
+      "description": "Dependencies (space-separated)",
+      "default": "pluginlib"
+    }
+  ]
+}

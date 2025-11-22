@@ -1,0 +1,35 @@
+#include <memory>
+#include <cstdio>
+
+#include <pluginlib/class_loader.hpp>
+#include <polygon_base/regular_polygon.hpp>
+
+int main(int argc, char ** argv)
+{
+  // To avoid unused parameter warnings
+  (void) argc;
+  (void) argv;
+
+  pluginlib::ClassLoader<polygon_base::RegularPolygon> poly_loader(
+    "polygon_base", "polygon_base::RegularPolygon");
+
+  try
+  {
+    std::shared_ptr<polygon_base::RegularPolygon> triangle =
+      poly_loader.createSharedInstance("awesome_triangle");
+    triangle->initialize(10.0);
+
+    std::shared_ptr<polygon_base::RegularPolygon> square =
+      poly_loader.createSharedInstance("polygon_plugins::Square");
+    square->initialize(10.0);
+
+    std::printf("Triangle area: %.2f\n", triangle->area());
+    std::printf("Square area: %.2f\n", square->area());
+  }
+  catch (pluginlib::PluginlibException & ex)
+  {
+    std::printf("The plugin failed to load for some reason. Error: %s\n", ex.what());
+  }
+
+  return 0;
+}
